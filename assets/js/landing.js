@@ -79,7 +79,7 @@
     var detail = bits.length ? bits.join("·") : "";
     if (!detail) detail = (stored && stored.detail) ? stored.detail : (fromRef(document.referrer) || "직접(링크)");
     var value = (host ? host + " | " : "") + detail;
-    value = value.slice(0, 90);
+    value = value.slice(0, 120);  /* 당근 utm_content 18자(예: SGXH_D_VPRICEALL001)까지 잘리지 않게 120자 */
     try {
       if (bits.length || !stored) localStorage.setItem(STORE, JSON.stringify({ host: host, detail: detail, t: Date.now() }));
     } catch (e4) {}
