@@ -225,10 +225,22 @@ main section[id],main div[id]{scroll-margin-top:var(--hdr)}
 /* ---------- 5. 분양가 안내 ---------- */
 .price{background:#fff}
 .price-list{list-style:none;max-width:860px;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:10px}
-.price-list li{display:flex;align-items:center;gap:14px;padding:10px 14px;border:2px solid var(--navy);border-radius:14px;background:linear-gradient(180deg,#ffffff,#f4f8fc);box-shadow:0 4px 0 var(--gold)}
+.price-list li{display:flex;align-items:center;padding:0;border:2px solid var(--navy);border-radius:14px;background:linear-gradient(180deg,#ffffff,#f4f8fc);box-shadow:0 4px 0 var(--gold)}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border-radius:12px;text-decoration:none;color:var(--navy)}
+.price-row:hover{background:#eef4fb}
+.price-row:active{transform:translateY(1px)}
+.price-row:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pl-type{flex:none;background:var(--navy);color:var(--cream);font-weight:800;font-size:clamp(13px,1.9vw,21px);padding:6px 12px;border-radius:8px;letter-spacing:-.02em;white-space:nowrap}
-.pl-amt{font-size:clamp(15px,2.6vw,30px);font-weight:900;color:#b4261b;letter-spacing:-.04em;white-space:nowrap}
-.pl-amt b{font-weight:900}
+.price-go{display:inline-flex;align-items:center;gap:5px;font-size:clamp(13.5px,2.1vw,21px);font-weight:800;color:var(--navy);letter-spacing:-.03em;white-space:nowrap}
+.price-go i{font-style:normal;font-weight:900;color:var(--gold-deep)}
+.price-cta{max-width:860px;margin:16px auto 0;padding:14px 14px 16px;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(180deg,var(--navy-panel),var(--navy-deep));box-shadow:0 4px 0 var(--gold);text-align:center}
+.price-cta-note{margin:0 0 12px;color:var(--gold-text);font-size:clamp(12.5px,1.5vw,15px);font-weight:700;line-height:1.5;letter-spacing:-.02em}
+.price-cta-btns{display:grid;grid-template-columns:1fr;gap:8px;max-width:520px;margin:0 auto}
+.price-cta-btns a{width:100%}
+.price-main{min-height:52px;font-size:17px}
+.price-call{background:transparent;color:var(--gold-text);border:1.5px solid var(--gold)}
+.price-call:hover{background:rgba(196,161,91,.14);color:var(--gold-text)}
+@media(min-width:560px){.price-cta-btns{grid-template-columns:1.4fr 1fr}}
 .price-cond{list-style:none;max-width:860px;margin:14px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .price-cond li{text-align:center;padding:10px 6px;border-radius:10px;background:var(--soft);border:1px solid #dde4ec}
 .price-cond b{display:block;font-size:clamp(13px,1.5vw,17px);font-weight:800;color:var(--navy)}
