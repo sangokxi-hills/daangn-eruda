@@ -1,5 +1,5 @@
 /* ==========================================================================
-   산곡역자이힐스테이트하늘채 — 당근 전용 고전환 랜딩 (2026-12-18)
+   산곡역자이힐스테이트하늘채 — 당근 랜딩 v2 시안 (원본 동일 색채·섹션)
    · 방문예약 폼: 기존 eruda.kr 자체 폼과 같은 구글폼 백엔드 + 유입경로 자동 기록
    · GA4(G-5RS30373VJ): page_view 의 utm_content 자동 수집 + 접수 시 generate_lead
    ========================================================================== */
@@ -29,7 +29,7 @@
   /* ── 유입경로 = 접속 도메인 | utm_source·medium·campaign·content …
      당근 예) https://xxx/?utm_source=daangn&utm_medium=paid_social&utm_campaign=sgxh_video&utm_content=SGXH_D_VPRICEALL001
        → "도메인 | daangn·medium=paid_social·campaign=sgxh_video·content=SGXH_D_VPRICEALL001"
-     같은 사이트 안에서는 30일간 값이 유지됩니다. (기존 eruda.kr 사이트와 동일 로직) */
+     같은 사이트 안에서는 30일간 값이 유지됩니다. */
   var SRC = (function () {
     var PARAM_KEYS = [["utm_source", ""], ["utm_medium", "medium="], ["utm_campaign", "campaign="],
                       ["utm_content", "content="], ["utm_term", "term="], ["n_media", "media="],
@@ -96,7 +96,6 @@
     });
   }
 
-  /* 방문예약(날짜·시간 포함) */
   function sendReservation(p) {
     var parts = [];
     function add(k, v) { parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(v)); }
@@ -157,8 +156,7 @@
   }
   if (done) {
     done.querySelectorAll("[data-close]").forEach(function (el) {
-      if (el.classList.contains("modal-bg")) el.addEventListener("click", closeDone);
-      else el.addEventListener("click", closeDone);
+      el.addEventListener("click", closeDone);
     });
   }
 
@@ -202,8 +200,8 @@
       mark(nm, !nameOk); mark(hp, !pOk); mark(dy, !dOk); mark(tm, !tOk);
       if (!nameOk) eForm.textContent = "성함을 2자 이상 입력해 주세요.";
       else if (!pOk) eForm.textContent = "휴대전화번호를 정확히 입력해 주세요.";
-      else if (!dOk) eForm.textContent = "방문 희망일을 선택해 주세요.";
-      else if (!tOk) eForm.textContent = "방문 희망 시간을 선택해 주세요.";
+      else if (!dOk) eForm.textContent = "방문희망일을 선택해 주세요.";
+      else if (!tOk) eForm.textContent = "방문희망 시간을 선택해 주세요.";
       if (!ag.checked && eAgree) eAgree.textContent = "개인정보 수집 및 이용에 동의해 주세요.";
 
       if (!nameOk || !pOk || !dOk || !tOk || !ag.checked) {
@@ -258,7 +256,7 @@
         openDone();
       }).then(function () {
         sending = false;
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "방문예약 신청하기"; }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "신청완료"; }
       });
     });
   }
@@ -267,7 +265,7 @@
   initForm(document.getElementById("bForm"), "하단");
 
   /* ---------------------------------------------------------------
-     확대 보기 (사진 · 평면도 공용)
+     확대 보기 (사진 · 평면도 · 배치도 공용)
   ---------------------------------------------------------------- */
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lbImg");
@@ -275,7 +273,7 @@
   var lbCount = document.getElementById("lbCount");
   var lbPrev = document.getElementById("lbPrev");
   var lbNext = document.getElementById("lbNext");
-  var lbItems = [], lbIdx = 0, lbFromGallery = false;
+  var lbItems = [], lbIdx = 0;
 
   function renderLB() {
     var it = lbItems[lbIdx];
@@ -321,52 +319,104 @@
     else if (e.key === "ArrowRight") stepLB(1);
   });
 
+  /* 평면도·배치도 확대 버튼 */
+  $$(".planzoom, .zoomimg").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      openLB([{ src: btn.getAttribute("data-src"), cap: btn.getAttribute("data-cap") || "" }], 0);
+    });
+  });
+
   /* ---------------------------------------------------------------
-     평면 안내 탭 (평수 4개 → 타입 9개)
+     평면안내 탭 (9개 타입)
   ---------------------------------------------------------------- */
-  var stabs = $$(".stab");
-  var utabs = $$(".utab");
-  var uGroups = $$(".utab-group");
+  var typeBtns = $$(".sg-types button");
   var planPanels = $$(".planpanel");
 
   function showPlan(type) {
     if (!type) return;
-    var size = type.slice(0, 2);
-    stabs.forEach(function (s) {
-      var on = s.getAttribute("data-size") === size;
-      s.setAttribute("aria-selected", on ? "true" : "false");
-      s.tabIndex = on ? 0 : -1;
-    });
-    uGroups.forEach(function (g) { g.hidden = g.getAttribute("data-size") !== size; });
-    utabs.forEach(function (u) {
-      var on = u.getAttribute("data-type") === type;
-      u.setAttribute("aria-selected", on ? "true" : "false");
-      u.tabIndex = on ? 0 : -1;
+    typeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-type") === type ? "true" : "false");
     });
     planPanels.forEach(function (p) { p.hidden = p.id !== "pp-" + type; });
   }
-  stabs.forEach(function (s) {
-    s.addEventListener("click", function () {
-      var grp = document.querySelector('.utab-group[data-size="' + s.getAttribute("data-size") + '"]');
-      var first = grp ? grp.querySelector(".utab") : null;
-      if (first) showPlan(first.getAttribute("data-type"));
-    });
-  });
-  utabs.forEach(function (u) {
-    u.addEventListener("click", function () { showPlan(u.getAttribute("data-type")); });
+  typeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { showPlan(b.getAttribute("data-type")); });
   });
   showPlan("59A");
 
-  /* 평면도 확대 */
-  $$(".planzoom").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      openLB([{ src: btn.getAttribute("data-src"), cap: btn.getAttribute("data-cap") || "" }], 0);
-      lbFromGallery = false;
+  /* ---------------------------------------------------------------
+     E모델하우스 (온라인 관람)
+  ---------------------------------------------------------------- */
+  var vrData = {};
+  try { vrData = JSON.parse(document.getElementById("vrData").textContent || "{}"); } catch (e) {}
+  var vrType = "59A", vrIdx = 0;
+  var vrTypeBtns = $$(".vr-types button");
+  var vrTabs = document.getElementById("vrTabs");
+  var vrImg = document.getElementById("vrImg");
+  var vrTypeEl = document.getElementById("vrType");
+  var vrCap = document.getElementById("vrCap");
+  var vrCount = document.getElementById("vrCount");
+  var vrTotal = document.getElementById("vrTotal");
+  var vrPrev = document.getElementById("vrPrev");
+  var vrNext = document.getElementById("vrNext");
+  var vrPlanBtn = document.getElementById("vrPlanBtn");
+
+  function vrList() { return vrData[vrType] || []; }
+
+  function vrRender() {
+    var list = vrList();
+    if (!list.length) return;
+    if (vrIdx < 0) vrIdx = 0;
+    if (vrIdx > list.length - 1) vrIdx = list.length - 1;
+    var it = list[vrIdx];
+    if (vrTypeEl) vrTypeEl.textContent = vrType;
+    if (vrImg) { vrImg.src = it.src; vrImg.alt = "산곡역자이힐스테이트하늘채 " + it.cap; }
+    if (vrCap) vrCap.textContent = it.cap;
+    if (vrCount) vrCount.textContent = String(vrIdx + 1);
+    if (vrTotal) vrTotal.textContent = String(list.length);
+    if (vrTabs) {
+      $$("button", vrTabs).forEach(function (b, i) { b.setAttribute("aria-selected", i === vrIdx ? "true" : "false"); });
+    }
+    vrTypeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-vrtype") === vrType ? "true" : "false"); });
+  }
+
+  function vrBuildTabs() {
+    if (!vrTabs) return;
+    var list = vrList();
+    vrTabs.innerHTML = list.map(function (it, i) {
+      return '<button type="button" role="tab" aria-selected="' + (i === vrIdx ? "true" : "false") + '" data-i="' + i + '">' + esc(it.tab) + "</button>";
+    }).join("");
+  }
+
+  function vrSetType(type) {
+    if (!vrData[type]) return;
+    vrType = type; vrIdx = 0;
+    vrBuildTabs();
+    vrRender();
+  }
+
+  if (vrTabs) {
+    vrTabs.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-i]") : null;
+      if (!b) return;
+      vrIdx = Number(b.getAttribute("data-i")) || 0;
+      vrRender();
     });
+  }
+  vrTypeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { vrSetType(b.getAttribute("data-vrtype")); });
   });
+  if (vrPrev) vrPrev.addEventListener("click", function () { var n = vrList().length; if (n) { vrIdx = (vrIdx - 1 + n) % n; vrRender(); } });
+  if (vrNext) vrNext.addEventListener("click", function () { var n = vrList().length; if (n) { vrIdx = (vrIdx + 1) % n; vrRender(); } });
+  if (vrPlanBtn) vrPlanBtn.addEventListener("click", function () {
+    showPlan(vrType);
+    var el = document.getElementById("plans");
+    if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  });
+  if (vrTypeBtns.length) vrSetType("59A");
 
   /* ---------------------------------------------------------------
-     세대 내부 사진 슬라이드
+     세대사진 슬라이드 (타입별)
   ---------------------------------------------------------------- */
   var galTabs = $$(".gtab");
   var gTracks = $$(".gtrack");
@@ -375,6 +425,7 @@
   var gPrev = document.getElementById("gPrev");
   var gNext = document.getElementById("gNext");
   var gCount = document.getElementById("gCount");
+  var gCapLine = document.getElementById("gCapLine");
   var gTypes = galTabs.map(function (t) { return t.getAttribute("data-gtype"); });
   var gActive = gTypes[0] || null;
   var gIndex = {};
@@ -384,14 +435,16 @@
 
   function gUpdate(type) {
     var tr = gTrack(type);
-    var n = gSlides(type).length;
+    var slides = gSlides(type);
+    var n = slides.length;
     if (!tr || !n) return;
     var i = Math.max(0, Math.min(gIndex[type] || 0, n - 1));
     gIndex[type] = i;
     tr.style.transform = "translateX(" + (-i * 100) + "%)";
     if (type !== gActive) return;
 
-    if (gCount) gCount.innerHTML = "<b>" + (i + 1) + "</b> / " + n;
+    if (gCount) gCount.textContent = (i + 1) + " / " + n;
+    if (gCapLine) gCapLine.textContent = slides[i].getAttribute("data-cap") || "";
     if (gPrev) gPrev.disabled = (i === 0);
     if (gNext) gNext.disabled = (i === n - 1);
 
@@ -422,10 +475,9 @@
   galTabs.forEach(function (t) {
     t.addEventListener("click", function () { selectGType(t.getAttribute("data-gtype")); });
   });
-  if (gPrev) gPrev.addEventListener("click", function () { if (gActive&&(gIndex[gActive]||0)>0) { gIndex[gActive]--; gUpdate(gActive); } });
-  if (gNext) gNext.addEventListener("click", function () { if (gActive&&(gIndex[gActive]||0)<gSlides(gActive).length-1) { gIndex[gActive]++; gUpdate(gActive); } });
+  if (gPrev) gPrev.addEventListener("click", function () { if (gActive && (gIndex[gActive] || 0) > 0) { gIndex[gActive]--; gUpdate(gActive); } });
+  if (gNext) gNext.addEventListener("click", function () { if (gActive && (gIndex[gActive] || 0) < gSlides(gActive).length - 1) { gIndex[gActive]++; gUpdate(gActive); } });
 
-  /* 썸네일 클릭 */
   gThumbGroups.forEach(function (box) {
     box.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest(".gthumb") : null;
@@ -436,7 +488,6 @@
     });
   });
 
-  /* 큰 사진 열기 */
   gTracks.forEach(function (tr) {
     var type = tr.getAttribute("data-gtype");
     tr.addEventListener("click", function (e) {
@@ -446,12 +497,10 @@
       var items = slides.map(function (s) { return { src: s.getAttribute("data-src"), cap: s.getAttribute("data-cap") || "" }; });
       var slide = openBtn.closest(".gslide");
       var idx = slides.indexOf(slide);
-      lbFromGallery = true;
       openLB(items, idx < 0 ? 0 : idx);
     });
   });
 
-  /* 좌우 스와이프 */
   if (gStage) {
     var sx = 0, sy = 0, tracking = false;
     gStage.addEventListener("touchstart", function (e) {
@@ -473,9 +522,47 @@
   if (gActive) selectGType(gActive);
 
   /* ---------------------------------------------------------------
+     링크공유 복사 버튼
+  ---------------------------------------------------------------- */
+  var shareBtn = document.getElementById("shareBtn");
+  var shareTx1 = document.getElementById("shareTx1");
+  var shareTx2 = document.getElementById("shareTx2");
+  var shareTimer = null;
+  function shareCopied() {
+    if (!shareBtn) return;
+    shareBtn.classList.add("copied");
+    if (shareTx1) shareTx1.textContent = "링크 복사 완료!";
+    if (shareTx2) shareTx2.textContent = "카톡에 붙여넣기";
+    if (shareTimer) window.clearTimeout(shareTimer);
+    shareTimer = window.setTimeout(function () {
+      shareBtn.classList.remove("copied");
+      if (shareTx1) shareTx1.textContent = "링크공유 복사";
+      if (shareTx2) shareTx2.textContent = "나중에 다시보기";
+    }, 2200);
+  }
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      var url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(shareCopied, function () { fallbackCopy(url); });
+      } else { fallbackCopy(url); }
+    });
+  }
+  function fallbackCopy(url) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      shareCopied();
+    } catch (e) {}
+  }
+
+  /* ---------------------------------------------------------------
      방문예약 앵커 클릭 시 해당 폼 첫 칸으로 포커스
   ---------------------------------------------------------------- */
-  $$('a[href="#booking-bottom"], a[href="#booking-top"]').forEach(function (a) {
+  $$('a[href="#booking-top"], a[href="#booking-bottom"]').forEach(function (a) {
     a.addEventListener("click", function () {
       var target = a.getAttribute("href") === "#booking-bottom" ? "b-name" : "t-name";
       window.setTimeout(function () {
