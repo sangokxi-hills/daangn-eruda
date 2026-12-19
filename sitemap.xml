@@ -2,13 +2,13 @@
 <!-- 검색 노출 정책: 메인(/), 개인정보처리방침(/privacy/)만 색인 허용 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://daangn.eruda.kr/</loc>
+    <loc>https://info.eruda.kr/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://daangn.eruda.kr/privacy/</loc>
+    <loc>https://info.eruda.kr/privacy/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

@@ -1,4 +1,4 @@
-# https://daangn.eruda.kr/robots.txt
+# https://info.eruda.kr/robots.txt
 # 산곡역 자이 힐스테이트 & 하늘채 — 분양 안내 사이트
 
 User-agent: *
@@ -11,4 +11,4 @@ Allow: /
 User-agent: Daumoa
 Allow: /
 
-Sitemap: https://daangn.eruda.kr/sitemap.xml
+Sitemap: https://info.eruda.kr/sitemap.xml
